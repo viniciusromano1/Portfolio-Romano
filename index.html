@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfólio de Vinícius Romano, UX/UI Designer com experiência em usabilidade e acessibilidade.">
+    <title>Vinícius Romano - Portfólio UX/UI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --color-bg: #1A1A1A;
+            --color-text: #E5E5E5;
+            --color-accent: #86A8E7;
+            --color-card: #212121; /* Cor dos cards ajustada para maior contraste */
+            --color-heading: #FFFFFF;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        .header {
+            /* Retornando o efeito de transparência para o cabeçalho */
+            backdrop-filter: blur(10px);
+            background-color: rgba(26, 26, 26, 0.6);
+            transition: background-color 0.3s ease;
+        }
+        /* Nova classe para tornar o cabeçalho opaco no mobile quando o menu está aberto */
+        .header-mobile-open {
+            background-color: rgba(26, 26, 26, 1) !important;
+            backdrop-filter: none; /* Desativa o blur para garantir opacidade total */
+        }
+        /* Aumentado a largura máxima para se adequar a monitores maiores */
+        .container {
+            max-width: 1280px;
+        }
+        .logo {
+            font-family: 'Poppins', sans-serif;
+        }
+        .nav-link {
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        .nav-link:hover {
+            color: var(--color-accent);
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--color-accent);
+            transition: width 0.3s ease-in-out;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        /* Seções agora têm espaçamento padronizado */
+        .section-padding {
+            padding-top: 6rem; /* py-24 */
+            padding-bottom: 6rem; /* py-24 */
+        }
+        @media (min-width: 768px) {
+             .section-padding {
+                 padding-top: 8rem; /* md:py-32 */
+                 padding-bottom: 8rem; /* md:py-32 */
+             }
+        }
+        .hero-section {
+            padding-top: 8rem;
+            padding-bottom: 8rem;
+            position: relative;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('fundo.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: blur(4px);
+            z-index: 0;
+        }
+        .hero-section h1 {
+            font-family: 'Poppins', sans-serif;
+        }
+        .btn-primary {
+            background-color: var(--color-accent);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .btn-primary:hover {
+            background-color: #6983bd;
+            transform: translateY(-2px);
+        }
+        .social-link {
+            transition: color 0.3s;
+        }
+        .social-link:hover {
+            color: var(--color-accent);
+        }
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            color: var(--color-heading);
+            margin-bottom: 3rem; /* mb-12 */
+        }
+        .project-card {
+            background-color: var(--color-card);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .project-card:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+        }
+        .project-card .material-symbols-outlined {
+            color: #A0A0A0;
+            font-size: 40px;
+        }
+        .skills-grid {
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem; /* gap-6 */
+        }
+        .skill-card {
+            background: var(--color-card);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .skill-card:hover {
+            transform: scale(1.15);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+        .footer {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .mobile-menu {
+            transform: translateX(-100%);
+            background-color: #1A1A1A;
+            width: 75%;
+        }
+        .mobile-menu.active {
+            transform: translateX(0);
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .grayscale-effect {
+            filter: grayscale(100%);
+            transition: filter 0.6s ease-in-out, transform 0.3s ease-in-out;
+        }
+        .grayscale-effect:hover {
+            filter: grayscale(0%);
+            transform: scale(1.1); /* Aumentado o zoom para 1.1 (10%) */
+        }
+        /* Novo estilo para o formulário de contato */
+        .contact-form-container {
+            background-color: var(--color-card);
+            padding: 2.5rem;
+            border-radius: 1rem;
+        }
+        .contact-input, .contact-textarea {
+            background-color: #2e2e2e;
+            color: var(--color-text);
+            border-color: #424242;
+        }
+        .contact-input:focus, .contact-textarea:focus {
+            border-color: var(--color-accent);
+            box-shadow: 0 0 0 2px rgba(134, 168, 231, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-[#1A1A1A] text-[#E5E5E5]">
+
+    <header id="main-header" class="header sticky top-0 z-50 py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <a href="#home" class="logo text-2xl font-bold text-white">
+                <h1>VR.</h1>
+            </a>
+            <button id="hamburger-btn" class="text-white md:hidden focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+            <nav class="hidden md:flex space-x-6">
+                <a href="#projects" class="nav-link text-base font-medium">Projetos</a>
+                <a href="#about" class="nav-link text-base font-medium">Sobre</a>
+                <a href="#skills" class="nav-link text-base font-medium">Habilidades</a>
+                <a href="#experience" class="nav-link text-base font-medium">Experiência</a>
+                <a href="#development" class="nav-link text-base font-medium">Desenvolvimento</a>
+                <a href="#contact" class="nav-link text-base font-medium">Contato</a>
+            </nav>
+        </div>
+        <!-- Menu Mobile (z-51 para aparecer sobre o header) -->
+        <div id="mobile-menu" class="mobile-menu fixed top-0 left-0 w-64 h-full bg-[#1A1A1A] shadow-lg z-51 md:hidden">
+            <div class="flex justify-end p-4">
+                <button id="close-btn" class="text-white focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <nav class="flex flex-col items-center space-y-8 py-8">
+                <a href="#projects" class="nav-link text-base font-medium" onclick="closeMenu()">Projetos</a>
+                <a href="#about" class="nav-link text-base font-medium" onclick="closeMenu()">Sobre</a>
+                <a href="#skills" class="nav-link text-base font-medium" onclick="closeMenu()">Habilidades</a>
+                <a href="#experience" class="nav-link text-base font-medium" onclick="closeMenu()">Experiência</a>
+                <a href="#development" class="nav-link text-base font-medium" onclick="closeMenu()">Desenvolvimento</a>
+                <a href="#contact" class="nav-link text-base font-medium" onclick="closeMenu()">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div id="main-portfolio">
+            <section id="home" class="hero-section text-center px-4 fade-in">
+                <div class="hero-bg"></div>
+                <div class="container mx-auto relative z-10 py-16">
+                    <div class="hero-content">
+                        <h1 class="text-4xl sm:text-5xl font-bold mb-4 text-white">Vinícius Romano - UX/UI Designer</h1>
+                        <p class="max-w-xl mx-auto text-base sm:text-lg font-light mb-8 text-[#A0A0A0]">UX/UI Designer com experiência em design visual, campanhas digitais e análise de dados. Busco integrar equipes ágeis para criar interfaces intuitivas e centradas no usuário, com foco em usabilidade, acessibilidade e resultados de negócio.</p>
+                        <div class="social-links mt-6 space-x-6">
+                            <a href="https://www.linkedin.com/in/vinicius-romanouiux/" target="_blank" aria-label="LinkedIn" class="social-link text-base font-medium">LinkedIn</a>
+                            <a href="https://www.behance.net/RomanoDesigner" target="_blank" aria-label="Behance" class="social-link text-base font-medium">Behance</a>
+                            <a href="mailto:viniciusromano2@gmail.com" aria-label="Email" class="social-link text-base font-medium">Email</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+    
+            <section id="projects" class="fade-in bg-[#1C1C1C] section-padding">
+                <div class="container mx-auto px-4">
+                    <h2 class="section-title text-3xl font-semibold text-center mb-12">Meus Projetos</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Card com Imagem: Beat Fit - UX Design -->
+                        <div class="project-card rounded-lg shadow-md flex flex-col overflow-hidden">
+                            <img src="1.png" alt="" class="w-full h-40 object-cover">
+                            <div class="p-8 flex flex-col h-full">
+                                <h3 class="text-xl font-semibold text-white mb-1">Beat Fit - UX Design</h3>
+                                <p class="text-[#A0A0A0] text-sm mt-1 mb-6 flex-grow">Estudo de caso para aprofundamento em UI Design.</p>
+                                <a href="https://www.behance.net/gallery/147033275/Projeto-Beat-Fit" target="_blank" class="bg-white text-black text-center font-semibold py-2 px-4 rounded-full shadow-lg transition-all duration-300 transform hover:scale-105">Ver Projeto</a>
+                            </div>
+                        </div>
+
+                        <!-- Card com Imagem: Beat Fit - UI Design -->
+                        <div class="project-card rounded-lg shadow-md flex flex-col overflow-hidden">
+                            <img src="2.png" alt="" class="w-full h-40 object-cover">
+                            <div class="p-8 flex flex-col h-full">
+                                <h3 class="text-xl font-semibold text-white mb-1">Beat Fit - UI Design</h3>
+                                <p class="text-[#A0A0A0] text-sm mt-1 mb-6 flex-grow">Design de um aplicativo para auxiliar em exercícios.</p>
+                                <a href="https://www.behance.net/gallery/147033275/Projeto-Beat-Fit" target="_blank" class="bg-white text-black text-center font-semibold py-2 px-4 rounded-full shadow-lg transition-all duration-300 transform hover:scale-105">Ver Projeto</a>
+                            </div>
+                        </div>
+
+                        <!-- Card com Imagem: App Gooday -->
+                        <div class="project-card rounded-lg shadow-md flex flex-col overflow-hidden">
+                            <img src="3.png" alt="" class="w-full h-40 object-cover">
+                            <div class="p-8 flex flex-col h-full">
+                                <h3 class="text-xl font-semibold text-white mb-1">App Gooday</h3>
+                                <p class="text-[#A0A0A0] text-sm mt-1 mb-6 flex-grow">Estudo de caso de um curso de UI design.</p>
+                                <a href="https://www.behance.net/gallery/175711175/Projeto-App-Gooday-Portfolio" target="_blank" class="bg-white text-black text-center font-semibold py-2 px-4 rounded-full shadow-lg transition-all duration-300 transform hover:scale-105">Ver Projeto</a>
+                            </div>
+                        </div>
+
+                        <!-- Card com Imagem: Portfólio Design -->
+                        <div class="project-card rounded-lg shadow-md flex flex-col overflow-hidden">
+                            <img src="4.png" alt="" class="w-full h-40 object-cover">
+                            <div class="p-8 flex flex-col h-full">
+                                <h3 class="text-xl font-semibold text-white mb-1">Portfólio Design</h3>
+                                <p class="text-[#A0A0A0] text-sm mt-1 mb-6 flex-grow">Coletânea de trabalhos em design gráfico.</p>
+                                <a href="https://www.behance.net/gallery/147061331/Portfolio-Designer" target="_blank" class="bg-white text-black text-center font-semibold py-2 px-4 rounded-full shadow-lg transition-all duration-300 transform hover:scale-105">Ver Projeto</a>
+                            </div>
+                        </div>
+
+                        <!-- Card com Imagem: Identidade Visual -->
+                        <div class="project-card rounded-lg shadow-md flex flex-col overflow-hidden">
+                            <img src="5.png" alt="" class="w-full h-40 object-cover">
+                            <div class="p-8 flex flex-col h-full">
+                                <h3 class="text-xl font-semibold text-white mb-1">Identidade Visual</h3>
+                                <p class="text-[#A0A0A0] text-sm mt-1 mb-6 flex-grow">Criação de identidade visual pessoal.</p>
+                                <a href="https://www.behance.net/gallery/103204497/Identidade-Visual-Romano-Designer" target="_blank" class="bg-white text-black text-center font-semibold py-2 px-4 rounded-full shadow-lg transition-all duration-300 transform hover:scale-105">Ver Projeto</a>
+                            </div>
+                        </div>
+
+                        <!-- Card com Imagem: Ilustrações Digitais -->
+                        <div class="project-card rounded-lg shadow-md flex flex-col overflow-hidden">
+                            <img src="6.png" alt="" class="w-full h-40 object-cover">
+                            <div class="p-8 flex flex-col h-full">
+                                <h3 class="text-xl font-semibold text-white mb-1">Ilustrações Digitais</h3>
+                                <p class="text-[#A0A0A0] text-sm mt-1 mb-6 flex-grow">Coleção de ilustrações digitais em diferentes estilos.</p>
+                                <a href="https://www.behance.net/gallery/103071343/Ilustracoes-Romano-Designer" target="_blank" class="bg-white text-black text-center font-semibold py-2 px-4 rounded-full shadow-lg transition-all duration-300 transform hover:scale-105">Ver Projeto</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+    
+            <section id="about" class="fade-in bg-[#1A1A1A] section-padding container mx-auto px-4">
+                <div class="flex flex-col lg:flex-row items-center lg:items-start lg:gap-8">
+                    <div class="mb-8 lg:mb-0 w-full lg:w-1/3 flex justify-center">
+                        <img src="vinicius2.png" alt="Foto de perfil de Vinícius Romano" class="w-2/3 lg:w-full max-w-xs h-auto rounded-lg shadow-lg grayscale-effect">
+                    </div>
+                    <div class="w-full lg:w-2/3">
+                        <h2 class="section-title text-3xl font-semibold text-center lg:text-left mb-6">Sobre Mim</h2>
+                        <div class="text-center lg:text-left">
+                            <p class="text-base sm:text-lg mb-4">Minha jornada profissional é marcada pela fusão da criatividade publicitária com a lógica analítica do design de experiência. Formado em <strong>Produção Publicitária</strong>, me especializei em <strong>UX/UI Design</strong>, buscando não apenas criar interfaces, mas soluções que resolvam problemas reais e gerem resultados de negócio.</p>
+                            <p class="text-base sm:text-lg">Atualmente, busco integrar equipes ágeis onde possa aplicar minhas habilidades em <strong>UX Research</strong>, <strong>Prototipação</strong> e <strong>Design System</strong> para construir produtos digitais intuitivos e acessíveis, sempre com o usuário no centro do processo.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+    
+            <section id="skills" class="fade-in bg-[#1C1C1C] section-padding flex items-center justify-center">
+                <div class="container mx-auto px-4">
+                    <h2 class="section-title text-3xl font-semibold text-center mb-12">Habilidades e Ferramentas</h2>
+                    <div class="skills-grid grid gap-6">
+                        <div class="skill-card p-6 text-center rounded-lg shadow-lg">Figma</div>
+                        <div class="skill-card p-6 text-center rounded-lg shadow-lg">UI Design</div>
+                        <div class="skill-card p-6 text-center rounded-lg shadow-lg">UX Research</div>
+                        <div class="skill-card p-6 text-center rounded-lg shadow-lg">Design System</div>
+                        <div class="skill-card p-6 text-center rounded-lg shadow-lg">Prototipação</div>
+                        <div class="skill-card p-6 text-center rounded-lg shadow-lg">Wireframing</div>
+                        <div class="skill-card p-6 text-center rounded-lg shadow-lg">Pesquisa com Usuários</div>
+                        <div class="skill-card p-6 text-center rounded-lg shadow-lg">Teste de Usabilidade</div>
+                        <div class="skill-card p-6 text-center rounded-lg shadow-lg">Heurísticas de Nielsen</div>
+                        <div class="skill-card p-6 text-center rounded-lg shadow-lg">Personas</div>
+                        <div class="skill-card p-6 text-center rounded-lg shadow-lg">Jornada do Usuário</div>
+                        <div class="skill-card p-6 text-center rounded-lg shadow-lg">Design Thinking</div>
+                        <div class="skill-card p-6 text-center rounded-lg shadow-lg">Metodologias Ágeis</div>
+                        <div class="skill-card p-6 text-center rounded-lg shadow-lg">UX Writing</div>
+                        <div class="skill-card p-6 text-center rounded-lg shadow-lg">Acessibilidade (WCAG)</div>
+                        <div class="skill-card p-6 text-center rounded-lg shadow-lg">HTML/CSS (básico)</div>
+                        <div class="skill-card p-6 text-center rounded-lg shadow-lg">Photoshop</div>
+                        <div class="skill-card p-6 text-center rounded-lg shadow-lg">Illustrator</div>
+                        <div class="skill-card p-6 text-center rounded-lg shadow-lg">Miro</div>
+                        <div class="skill-card p-6 text-center rounded-lg shadow-lg">Inteligência Artificial</div>
+                    </div>
+                </div>
+            </section>
+    
+            <section id="experience" class="fade-in bg-[#1A1A1C] section-padding flex items-center justify-center">
+                <div class="container mx-auto px-4">
+                    <h2 class="section-title text-3xl font-semibold text-center mb-12">Experiência Profissional</h2>
+                    <div class="space-y-12 max-w-3xl mx-auto">
+                        <div class="bg-[#1A1A1A] p-8 rounded-lg shadow-sm">
+                            <h3 class="text-xl font-semibold mb-2 text-white">Especialista em Comunicação Digital e Jornada do Usuário</h3>
+                            <p class="text-lg text-[#A0A0A0] mb-4">Mobsim (2023 - 2025)</p>
+                            <ul class="list-disc list-inside space-y-2 text-[#E5E5E5]">
+                                <li>Planejamento e execução de campanhas de comunicação via SMS, focando em usabilidade e engajamento.</li>
+                                <li>Mapeamento de fluxos de comunicação para alinhamento da experiência do usuário aos objetivos de negócio.</li>
+                                <li>Apoio na implementação de estratégias centradas no usuário em canais digitais, garantindo consistência e eficiência na experiência.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-[#1A1A1A] p-8 rounded-lg shadow-sm">
+                            <h3 class="text-xl font-semibold mb-2 text-white">Designer Gráfico Digital (Estágio)</h3>
+                            <p class="text-lg text-[#A0A0A0] mb-4">Start Sales (2021-2022)</p>
+                            <ul class="list-disc list-inside space-y-2 text-[#E5E5E5]">
+                                <li>Criação de peças visuais para campanhas online, aplicando princípios de design responsivo, hierarquia e acessibilidade.</li>
+                                <li>Utilização de guias de estilo e identidade visual para garantir consistência entre plataformas.</li>
+                                <li>Apoio em protótipos e layouts para materiais promocionais e interfaces digitais.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="development" class="fade-in bg-[#1C1C1C] section-padding flex items-center justify-center">
+                <div class="container mx-auto px-4">
+                    <h2 class="section-title text-3xl font-semibold text-center mb-12">O Processo de Desenvolvimento com IA</h2>
+                    <div class="max-w-3xl mx-auto text-center">
+                        <p class="text-base sm:text-lg mb-4">Este portfólio foi construído em colaboração com a <strong>IA Gemini Flash 2.5 do Google</strong>. O processo iniciou com a criação da estrutura básica e evoluiu com comandos para refinar o visual com <strong>Tailwind CSS</strong>. O resultado final é um site <strong>totalmente responsivo</strong> que une meus conhecimentos de <strong>desenvolvimento web</strong> e <strong>UX/UI</strong> à agilidade da IA, criando uma experiência fluida para o usuário.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Seção de Contato Atualizada -->
+            <section id="contact" class="fade-in bg-[#1A1A1A] section-padding flex items-center justify-center">
+                <div class="container mx-auto px-4">
+                    <h2 class="section-title text-3xl font-semibold text-center mb-12">Entre em Contato</h2>
+                    <div class="contact-form-container max-w-2xl mx-auto rounded-xl">
+                        <p class="text-lg text-[#A0A0A0] text-center mb-6">Envie uma mensagem direta pelo WhatsApp.</p>
+                        
+                        <form id="whatsapp-form" class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-gray-400 font-medium mb-2">Seu Nome</label>
+                                <input type="text" id="name" required
+                                        class="contact-input w-full px-4 py-3 rounded-lg border border-gray-700 focus:outline-none focus:ring-2 transition duration-200">
+                            </div>
+
+                            <div>
+                                <label for="subject" class="block text-gray-400 font-medium mb-2">Assunto</label>
+                                <input type="text" id="subject" required
+                                        class="contact-input w-full px-4 py-3 rounded-lg border border-gray-700 focus:outline-none focus:ring-2 transition duration-200">
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-gray-400 font-medium mb-2">Sua Mensagem</label>
+                                <textarea id="message" rows="4" required
+                                          class="contact-textarea w-full px-4 py-3 rounded-lg border border-gray-700 focus:outline-none focus:ring-2 transition duration-200 resize-none"></textarea>
+                            </div>
+
+                            <button type="submit"
+                                    class="w-full bg-green-600 text-white font-bold py-3 px-4 rounded-full hover:bg-green-700 focus:outline-none focus:ring-4 focus:ring-green-500 focus:ring-opacity-50 transition duration-300 flex items-center justify-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                  <path d="M12.04 2C7.575 2 4.09 5.485 4.09 9.95C4.09 11.45 4.54 12.92 5.37 14.12l-1.5 5.51 5.61-1.48c1.17.65 2.51.99 3.91.99 4.465 0 8.05-3.585 8.05-8.05S16.505 2 12.04 2zm3.39 12.38c-.14.22-.85.55-1.63.15-.79-.4-1.29-.65-2.28-.65s-1.42 1.3-2.06 1.3-.87-.3-1.14-.59c-.27-.29-.5-.73-.5-1.17s.34-.65.48-.8c.14-.14.28-.22.42-.22.14 0 .28 0 .42.07.14.07.28.07.42.14.29.14.59.29.95.42.36.14.7.22 1.06.29.36.07.72.15 1.06.07.36-.07.7-.22 1.06-.42.36-.22.59-.29.87-.22.28.07.79.44 1.06.77.29.34.42.59.42.95s-.14.66-.29.73z"/>
+                                </svg>
+                                Enviar Mensagem
+                            </button>
+                        </form>
+
+                        <div class="mt-10 flex flex-col items-center justify-center space-y-4">
+                            <a href="mailto:viniciusromano2@gmail.com" class="text-base text-[#A0A0A0] hover:text-white transition duration-200">
+                                viniciusromano2@gmail.com
+                            </a>
+                            <div class="flex space-x-6">
+                                <a href="https://www.linkedin.com/in/vinicius-romanouiux/" target="_blank" aria-label="LinkedIn" class="social-link text-lg font-medium">LinkedIn</a>
+                                <a href="https://www.behance.net/RomanoDesigner" target="_blank" aria-label="Behance" class="social-link text-lg font-medium">Behance</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <footer class="footer mt-20 py-8 text-center text-[#A0A0A0]">
+            <div class="container mx-auto">
+                <p>&copy; 2025 Vinícius Romano. Todos os direitos reservados.</p>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const allSections = document.querySelectorAll('#main-portfolio > section');
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            const sectionObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            allSections.forEach(section => {
+                sectionObserver.observe(section);
+            });
+
+            const headerElement = document.getElementById('main-header');
+            const hamburgerBtn = document.getElementById('hamburger-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const closeBtn = document.getElementById('close-btn');
+
+            function toggleMobileMenu() {
+                mobileMenu.classList.toggle('active');
+                headerElement.classList.toggle('header-mobile-open');
+            }
+
+            // Abre e fecha ao clicar no botão do menu hambúrguer
+            hamburgerBtn.addEventListener('click', (e) => {
+                e.stopPropagation(); // Evita que o clique seja propagado para o documento
+                toggleMobileMenu();
+            });
+
+            // Fecha ao clicar no botão de fechar (X)
+            closeBtn.addEventListener('click', () => {
+                toggleMobileMenu();
+            });
+
+            // Fecha o menu ao clicar fora dele
+            document.addEventListener('click', (e) => {
+                if (mobileMenu.classList.contains('active') && !mobileMenu.contains(e.target) && e.target !== hamburgerBtn) {
+                    toggleMobileMenu();
+                }
+            });
+
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    toggleMobileMenu();
+                });
+            });
+
+            function easeInOutQuad(t) {
+                return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+            }
+
+            const navLinks = document.querySelectorAll('a[href^="#"]');
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        const startPosition = window.pageYOffset;
+                        const headerHeight = document.querySelector('header').offsetHeight;
+                        let targetPosition = 0;
+
+                        // Verifica se existe um h2 na seção. Se sim, ajusta a posição
+                        const targetTitle = targetElement.querySelector('h2');
+                        if (targetTitle) {
+                            // A posição-alvo é o topo do h2 menos a altura do cabeçalho e a margem de 24px
+                            targetPosition = targetTitle.offsetTop + targetElement.offsetTop - headerHeight - 24;
+                        } else {
+                            // Se for a seção 'home', usa uma rolagem padrão
+                            targetPosition = targetElement.offsetTop - headerHeight - 40;
+                        }
+
+                        const distance = targetPosition - startPosition;
+                        const duration = 1140;
+                        let startTime = null;
+
+                        function step(timestamp) {
+                            if (!startTime) startTime = timestamp;
+                            const progress = Math.min((timestamp - startTime) / duration, 1);
+                            const easedProgress = easeInOutQuad(progress);
+                            window.scrollTo(0, startPosition + distance * easedProgress);
+
+                            if (progress < 1) {
+                                window.requestAnimationFrame(step);
+                            }
+                        }
+
+                        window.requestAnimationFrame(step);
+                    }
+                });
+            });
+
+            // Lógica para o formulário do WhatsApp
+            const whatsappForm = document.getElementById('whatsapp-form');
+            if (whatsappForm) {
+                whatsappForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+
+                    // Obtenha os valores dos campos
+                    const name = document.getElementById('name').value;
+                    const subject = document.getElementById('subject').value;
+                    const message = document.getElementById('message').value;
+                    
+                    // Número de telefone para onde a mensagem será enviada (sem espaços ou caracteres especiais)
+                    const phoneNumber = '5535992699152'; 
+
+                    // Construa a mensagem com os dados do formulário, usando * para negrito
+                    let whatsappMessage = `Olá, me chamo *${name}*.\n\nEstou aqui para falar sobre *${subject}*.\n\n${message}`;
+
+                    // Codifique a mensagem para uso na URL
+                    const encodedMessage = encodeURIComponent(whatsappMessage);
+                    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+
+                    // Abra o WhatsApp em uma nova aba
+                    window.open(whatsappUrl, '_blank');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
